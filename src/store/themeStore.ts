@@ -1,0 +1,25 @@
+import { create } from 'zustand';
+import { persist } from 'zustand/middleware';
+
+interface ThemeStore {
+  isDark: boolean;
+  toggleTheme: () => void;
+}
+
+export const useThemeStore = create<ThemeStore>()(
+  persist(
+    (set) => ({
+      isDark: false,
+      toggleTheme: () => set((state) => {
+        const newDark = !state.isDark;
+        if (newDark) {
+          document.body.classList.add('dark');
+        } else {
+          document.body.classList.remove('dark');
+        }
+        return { isDark: newDark };
+      }),
+    }),
+    { name: 'nexus-theme' }
+  )
+);
